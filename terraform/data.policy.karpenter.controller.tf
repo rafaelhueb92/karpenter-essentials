@@ -31,6 +31,7 @@ data "aws_iam_policy_document" "karpenter_controller" {
     actions = [
       "ec2:RunInstances",
       "ec2:CreateFleet",
+      "ec2:CreateTags"
     ]
     resources = [
       "arn:aws:ec2:*:${data.aws_caller_identity.current.account_id}:fleet/*",
@@ -53,6 +54,7 @@ data "aws_iam_policy_document" "karpenter_controller" {
       "ec2:RunInstances",
       "ec2:CreateFleet",
       "ec2:CreateLaunchTemplate",
+      "ec2:CreateTags"
     ]
     resources = [
       "arn:aws:ec2:*:${data.aws_caller_identity.current.account_id}:fleet/*",

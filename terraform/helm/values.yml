@@ -1,0 +1,8 @@
+# Pin the Karpenter controller to the managed node group
+# so it doesn't run on Karpenter-provisioned nodes
+nodeSelector:
+  eks.amazonaws.com/nodegroup: ${NODEGROUP}
+
+tolerations:
+  - key: CriticalAddonsOnly
+    operator: Exists
